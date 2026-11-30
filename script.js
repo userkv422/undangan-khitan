@@ -384,3 +384,31 @@ if (copyAccountBtn) {
     }, 2000);
   });
 }
+// ===== AUTO FADE IN & FADE OUT SAAT SCROLL =====
+document.addEventListener("DOMContentLoaded", () => {
+  const targets = document.querySelectorAll(
+    "section, .section, .content-section, .gallery, .event-card, .countdown, .gift, .closing"
+  );
+
+  targets.forEach(el => {
+    el.classList.add("fade-scroll");
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      const el = entry.target;
+
+      if (entry.isIntersecting) {
+        el.classList.remove("fade-out");
+        el.classList.add("visible");
+      } else {
+        el.classList.remove("visible");
+        el.classList.add("fade-out");
+      }
+    });
+  }, {
+    threshold: 0.12
+  });
+
+  targets.forEach(el => observer.observe(el));
+});
