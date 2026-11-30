@@ -355,18 +355,32 @@ document.addEventListener("DOMContentLoaded", initInvitation);
 const copyAccountBtn = document.getElementById("copy-account");
 
 if (copyAccountBtn) {
-  copyAccountBtn.addEventListener("click", async () => {
-    const accountNumber = document.getElementById("gift-account").innerText.trim();
+  copyAccountBtn.addEventListener("click", function () {
+    const accountNumber = document.getElementById("gift-account").textContent.trim();
+
+    const tempInput = document.createElement("textarea");
+    tempInput.value = accountNumber;
+    tempInput.style.position = "fixed";
+    tempInput.style.opacity = "0";
+    document.body.appendChild(tempInput);
+
+    tempInput.select();
+    tempInput.setSelectionRange(0, 99999);
 
     try {
-      await navigator.clipboard.writeText(accountNumber);
-      copyAccountBtn.innerText = "Berhasil Disalin!";
+      const success = document.execCommand("copy");
+      copyAccountBtn.textContent = success
+        ? "Berhasil Disalin!"
+        : "Silakan salin manual";
+
     } catch (error) {
-      copyAccountBtn.innerText = "Gagal menyalin";
+      copyAccountBtn.textContent = "Salin manual ya";
     }
 
+    document.body.removeChild(tempInput);
+
     setTimeout(() => {
-      copyAccountBtn.innerText = "Salin Nomor Rekening";
+      copyAccountBtn.textContent = "Salin Nomor Rekening";
     }, 2000);
   });
 }
