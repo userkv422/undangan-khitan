@@ -665,22 +665,17 @@ a {
 }
 
 /* =========================================
-   REVEAL
-========================================= */
-
-
-/* =========================================
-   REVEAL - SMOOTH PRESENTATION EFFECT
+   REVEAL - FADE IN / FADE OUT SAAT SCROLL
 ========================================= */
 
 .reveal {
   opacity: 0;
-  transform: translateY(35px);
-  filter: blur(3px);
+  transform: translateY(28px);
+  filter: blur(2px);
   transition:
-    opacity 1s ease,
-    transform 1s cubic-bezier(0.22, 1, 0.36, 1),
-    filter 1s ease;
+    opacity 0.85s ease,
+    transform 0.85s ease,
+    filter 0.85s ease;
   will-change: opacity, transform;
 }
 
@@ -690,24 +685,13 @@ a {
   filter: blur(0);
 }
 
-/* Gerakan lebih nyaman untuk pengguna */
-@media (prefers-reduced-motion: reduce) {
-  .reveal,
-  .reveal.visible {
-    transition: none;
-    transform: none;
-    filter: none;
-  }
-}
-
-
 /* =========================================
    ANIMATIONS
 ========================================= */
 
 @keyframes fadeUp {
   from {
-    opacity: 0;
+    opacity:  0;
     transform: translateY(22px);
   }
   to {
@@ -768,18 +752,9 @@ a {
   }
 }
 
-/* Reduce motion */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-  }
-}
-
-/* COVER OPENING EFFECT */
+/* =========================================
+   COVER OPENING
+========================================= */
 
 .cover-opening {
   animation: coverFadeOut .6s ease forwards;
@@ -794,10 +769,10 @@ a {
 }
 
 /* =========================================
-   ORNAMEN JAWA — BATIK KAWUNG + GUNUNGAN
-   ========================================= */
+   ORNAMEN BATIK + GUNUNGAN
+========================================= */
 
-/* Motif batik kawung samar di seluruh halaman */
+/* Motif kawung samar pada background */
 body {
   background-image:
     radial-gradient(
@@ -815,50 +790,7 @@ body {
   background-size: 75px 75px;
 }
 
-/* Gunungan watermark di cover */
-#cover {
-  isolation: isolate;
-  overflow: hidden;
-}
-
-#cover::after {
-  content: "";
-  position: absolute;
-  width: 340px;
-height: 460px;
-left: 50%;
-bottom: 10px;
-  transform: translateX(-50%);
-  background: rgba(201, 164, 97, 0.055);
-  border: 1px solid rgba(201, 164, 97, 0.13);
-  clip-path: polygon(
-    50% 0,
-    58% 9%,
-    65% 20%,
-    72% 28%,
-    83% 40%,
-    88% 55%,
-    95% 75%,
-    100% 100%,
-    0 100%,
-    5% 75%,
-    12% 55%,
-    17% 40%,
-    28% 28%,
-    35% 20%,
-    42% 9%
-  );
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Isi cover tetap di atas gunungan */
-#cover .cover-content {
-  position: relative;
-  z-index: 1;
-}
-/* ===== BATIK LAYER DI ATAS BACKGROUND FLAT ===== */
-
+/* Cover: bidang dasar */
 .cover {
   position: relative;
   isolation: isolate;
@@ -866,104 +798,78 @@ bottom: 10px;
   background: #493629 !important;
 }
 
-/* Batik sebagai layer dekorasi */
+/* Layer batik - file batik-cover.jpg berada di root */
 .cover::before {
   content: "";
   position: absolute;
-  inset: 0;
-  background-image: url("assets/batik-cover.jpg");
+  inset: -8px;
+  background-image: url("./batik-cover.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   opacity: 0.22;
   filter: blur(2px);
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
 }
 
-/* Background flat + transparansi batik */
+/* Satu gunungan besar di tengah cover */
 .cover::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background: rgba(65, 45, 31, 0.35);
-  z-index: -1;
-  pointer-events: none;
-}
-
-/* Semua isi cover di atas motif */
-.cover-content {
-  position: relative;
-  z-index: 2;
-}
-/* ===== GUNUNGAN BESAR DI TENGAH COVER ===== */
-.cover {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.cover::after {
-  content: "";
-  position: absolute;
-
-  width: 85%;
-  height: 75%;
-
+  width: min(85%, 420px);
+  height: 72%;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-
-  background: rgba(201, 164, 97, 0.10);
+  background: rgba(201, 164, 97, 0.08);
   border: 1px solid rgba(201, 164, 97, 0.18);
-
   clip-path: polygon(
     50% 0%,
-    60% 10%,
-    68% 22%,
-    78% 32%,
-    86% 48%,
-    93% 70%,
+    57% 8%,
+    64% 18%,
+    70% 26%,
+    79% 36%,
+    86% 49%,
+    92% 66%,
     100% 100%,
     0% 100%,
-    7% 70%,
-    14% 48%,
-    22% 32%,
-    32% 22%,
-    40% 10%
+    8% 66%,
+    14% 49%,
+    21% 36%,
+    30% 26%,
+    36% 18%,
+    43% 8%
   );
-
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
 }
 
-/* Isi cover berada di atas gunungan */
+/* Isi cover di atas lapisan batik dan gunungan */
 .cover-content {
   position: relative;
   z-index: 2;
 }
-/* ===== AUTO SCROLL REVEAL FADE ===== */
-.fade-scroll {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.9s ease, transform 0.9s ease;
-  will-change: opacity, transform;
+
+/* Bingkai cover di atas dekorasi */
+.cover-frame {
+  z-index: 3;
 }
 
-.fade-scroll.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
+/* =========================================
+   ACCESSIBILITY - REDUCED MOTION
+========================================= */
 
-.fade-scroll.fade-out {
-  opacity: 0;
-  transform: translateY(-20px);
-}
-
-/* Hormati pengaturan pengurangan animasi perangkat */
 @media (prefers-reduced-motion: reduce) {
-  .fade-scroll {
-    transition: none;
-    transform: none;
+  .reveal,
+  .reveal.visible,
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    transform: none !important;
+    filter: none !important;
   }
 }
