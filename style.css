@@ -874,3 +874,49 @@ body {
   position: relative;
   z-index: 2;
 }
+/* ===== GUNUNGAN BESAR DI TENGAH COVER ===== */
+.cover {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.cover::after {
+  content: "";
+  position: absolute;
+
+  width: 85%;
+  height: 75%;
+
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+
+  background: rgba(201, 164, 97, 0.10);
+  border: 1px solid rgba(201, 164, 97, 0.18);
+
+  clip-path: polygon(
+    50% 0%,
+    60% 10%,
+    68% 22%,
+    78% 32%,
+    86% 48%,
+    93% 70%,
+    100% 100%,
+    0% 100%,
+    7% 70%,
+    14% 48%,
+    22% 32%,
+    32% 22%,
+    40% 10%
+  );
+
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Isi cover berada di atas gunungan */
+.cover-content {
+  position: relative;
+  z-index: 2;
+}
