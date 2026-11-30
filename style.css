@@ -835,7 +835,7 @@ body {
   position: relative;
   z-index: 1;
 }
-/* ===== BACKGROUND BATIK COVER ===== */
+/* ===== BATIK LAYER DI ATAS BACKGROUND FLAT ===== */
 
 .cover {
   position: relative;
@@ -844,36 +844,33 @@ body {
   background: #493629 !important;
 }
 
-/* Foto batik blur */
+/* Batik sebagai layer dekorasi */
 .cover::before {
   content: "";
   position: absolute;
-  inset: -8px;
-  background-image: url("batik-cover.jpg");
+  inset: 0;
+  background-image: url("assets/batik-cover.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  filter: blur(3px);
-  opacity: 0.55;
-  z-index: -2;
+  opacity: 0.22;
+  filter: blur(2px);
+  z-index: -1;
+  pointer-events: none;
 }
 
-/* Lapisan gelap agar tulisan tetap terbaca */
+/* Background flat + transparansi batik */
 .cover::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(48, 30, 20, 0.48);
+  background: rgba(65, 45, 31, 0.35);
   z-index: -1;
+  pointer-events: none;
 }
 
-/* Tulisan tetap di atas background */
+/* Semua isi cover di atas motif */
 .cover-content {
   position: relative;
   z-index: 2;
-}
-
-/* Frame tetap terlihat */
-.cover-frame {
-  z-index: 3;
 }
