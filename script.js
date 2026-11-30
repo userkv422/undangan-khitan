@@ -311,8 +311,8 @@ let lastFrameTime = 0;
 let lastSectionIndex = -1;
 let sectionPauseEnd = 0;
 
-const AUTO_SCROLL_SPEED = 110; // pixel per detik
-const SECTION_PAUSE = 1000;   // jeda tiap section (ms)
+const AUTO_SCROLL_SPEED = 180;
+const SECTION_PAUSE = 0;
 
 function stopAutoScroll() {
   autoScrollStopped = true;
@@ -356,7 +356,7 @@ function autoScrollLoop(time) {
   }
 
   if (time >= sectionPauseEnd) {
-    window.scrollBy(0, AUTO_SCROLL_SPEED * delta);
+  window.scrollTo(0, window.scrollY + AUTO_SCROLL_SPEED * delta);
   }
 
   const maxScroll =
