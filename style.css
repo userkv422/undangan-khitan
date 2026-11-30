@@ -917,18 +917,19 @@ body {
   }
 }
 /* FIX POSISI FOTO DI DALAM FRAME GUNUNGAN */
+
+/* FRAME FOTO - LEBIH KECIL DAN PROPORSIONAL */
 .floral-photo-frame {
   position: relative;
-  width: min(94vw, 390px);
-  aspect-ratio: 1 / 1;
-  margin: 30px auto;
+  width: min(82vw, 330px);
+  aspect-ratio: 5 / 4;
+  margin: 20px auto;
 }
 
 .floral-photo-frame .portrait-circle {
   position: absolute;
-  width: 56%;
-  height: 56%;
-  aspect-ratio: 1 / 1;
+  width: 60%;
+  height: 60%;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
