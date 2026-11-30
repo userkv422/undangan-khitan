@@ -350,3 +350,23 @@ function initReveal() {
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", initInvitation);
+
+// KADO - SALIN NOMOR REKENING
+const copyAccountBtn = document.getElementById("copy-account");
+
+if (copyAccountBtn) {
+  copyAccountBtn.addEventListener("click", async () => {
+    const accountNumber = document.getElementById("gift-account").innerText.trim();
+
+    try {
+      await navigator.clipboard.writeText(accountNumber);
+      copyAccountBtn.innerText = "Berhasil Disalin!";
+    } catch (error) {
+      copyAccountBtn.innerText = "Gagal menyalin";
+    }
+
+    setTimeout(() => {
+      copyAccountBtn.innerText = "Salin Nomor Rekening";
+    }, 2000);
+  });
+}
