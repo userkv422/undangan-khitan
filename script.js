@@ -339,3 +339,105 @@ function initInvitation() {
 document.addEventListener("DOMContentLoaded", () => {
   initInvitation();
 });
+/* ===== AUTO SCROLL UNDANGAN ===== */
+
+(() => {
+  const openButton = document.getElementById("open-invitation");
+
+  if (!openButton) return;
+
+  let started = false;
+  let stopped = false;
+  let frameId = null;
+  let lastTime = 0;
+  let currentSection = -1;
+  let pauseUntil = 0;
+
+  const speed = 22; // kecepatan scroll (pixel per detik)
+  const sectionPause = 1800; // jeda tiap section (ms)
+
+  function getSections() {
+    return Array.from(document.querySelectorAll("#main-content .section"));
+  }
+
+  function stopAutoScroll() {
+    stopped = true;
+    if (frameId) cancelAnimationFrame(frameId);
+  }
+
+  // Jika pengunjung mulai menggeser atau menyentuh layar,
+  // auto-scroll berhenti dan pengunjung bebas membaca.
+  ["touchstart", "wheel", "mousedown"].forEach(eventName => {
+    window.addEventListener(eventName, stopAutoScroll, {
+      passive: true,
+      once: true
+    });
+  });
+
+  window.addEventListener("keydown", event => {
+    if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " "].includes(event.key)) {
+      stopAutoScroll();
+    }
+  }, { once: true });
+
+  function scrollLoop(time) {
+    if (stopped) return;
+
+    const main = document.getElementById("main-content");
+
+    if (!main || main.classList.contains("hidden")) {
+      frameId = requestAnimationFrame(scrollLoop);
+      return;
+    }
+
+    if (!lastTime) lastTime = time;
+
+    const deltaTime = Math.min((time - lastTime) / 1000, 0.05);
+    lastTime = time;
+
+    const sections = getSections();
+    const scrollPosition = window.scrollY + window.innerHeight * 0.35;
+
+    let sectionIndex = sections.findIndex(section => {
+      const top = section.offsetTop;
+      const bottom = top + section.offsetHeight;
+      return scrollPosition >= top && scrollPosition < bottom;
+    });
+
+    if (sectionIndex === -1) {
+      sectionIndex = sections.length - 1;
+    }
+
+    // Beri jeda saat memasuki section baru
+    if (sectionIndex !== currentSection) {
+      currentSection = sectionIndex;
+      pauseUntil = time + sectionPause;
+    }
+
+    if (time >= pauseUntil) {
+      window.scrollBy(0, speed * deltaTime);
+    }
+
+    // Berhenti ketika sudah mencapai akhir halaman
+    if (window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 3) {
+      stopAutoScroll();
+      return;
+    }
+
+    frameId = requestAnimationFrame(scrollLoop);
+  }
+
+  openButton.addEventListener("click", () => {
+    if (started) return;
+    started = true;
+
+    // Tunggu animasi pembukaan cover selesai
+    setTimeout(() => {
+      if (!stopped) {
+        lastTime = 0;
+        frameId = requestAnimationFrame(scrollLoop);
+      }
+    }, 2500);
+  }, { once: true });
+})();
