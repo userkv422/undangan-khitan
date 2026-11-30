@@ -835,3 +835,45 @@ body {
   position: relative;
   z-index: 1;
 }
+/* ===== BACKGROUND BATIK COVER ===== */
+
+.cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #493629 !important;
+}
+
+/* Foto batik blur */
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  background-image: url("batik-cover.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: blur(3px);
+  opacity: 0.55;
+  z-index: -2;
+}
+
+/* Lapisan gelap agar tulisan tetap terbaca */
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(48, 30, 20, 0.48);
+  z-index: -1;
+}
+
+/* Tulisan tetap di atas background */
+.cover-content {
+  position: relative;
+  z-index: 2;
+}
+
+/* Frame tetap terlihat */
+.cover-frame {
+  z-index: 3;
+}
