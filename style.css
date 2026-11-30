@@ -756,3 +756,18 @@ a {
     transition-duration: .01ms !important;
   }
 }
+
+/* COVER OPENING EFFECT */
+
+.cover-opening {
+  animation: coverFadeOut .6s ease forwards;
+}
+
+@keyframes coverFadeOut {
+  to {
+    opacity: 0;
+    transform: scale(1.04);
+    visibility: hidden;
+  }
+}
+
