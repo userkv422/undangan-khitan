@@ -1,112 +1,69 @@
 
-/* =========================================
-   WALIMATUL KHITAN - JAVASCRIPT
-========================================= */
+// ==========================================
+// WALIMATUL KHITAN - JAVASCRIPT FINAL
+// ==========================================
 
-/* =========================================
-   1. CONFIGURATION
-   EDIT DETAIL UNDANGAN DI BAGIAN INI
-========================================= */
-
+// 1. CONFIGURATION
 const CONFIG = {
   namaAnak: "Muhammad Al-Fatih",
   namaKeluarga: "Keluarga Bapak Ahmad",
-
-  // Format: YYYY-MM-DDTHH:mm:ss+07:00
   tanggalAcara: "2026-12-20T10:00:00+07:00",
-
   tanggalTeks: "Minggu, 20 Desember 2026",
   waktuAcara: "10.00 WIB – Selesai",
-
   lokasi: "Kediaman Keluarga",
   alamat: "Jl. Contoh No. 123, Bandung",
-
   whatsapp: "6281234567890",
-
   googleMaps: "https://maps.google.com/?q=Bandung",
-
   namaTamuDefault: "Bapak / Ibu / Saudara"
 };
 
-
-/* =========================================
-   2. DOM ELEMENTS
-========================================= */
-
+// 2. ELEMENTS
 const cover = document.getElementById("cover");
 const mainContent = document.getElementById("main-content");
-
 const openButton = document.getElementById("open-invitation");
-
 const music = document.getElementById("background-music");
 const musicToggle = document.getElementById("music-toggle");
 const musicIcon = document.getElementById("music-icon");
-
 const rsvpForm = document.getElementById("rsvp-form");
 const wishForm = document.getElementById("wish-form");
 
-
-/* =========================================
-   3. INIT INVITATION
-========================================= */
-
-function initInvitation() {
-  setInvitationDetails();
-  setGuestName();
-  updateCountdown();
-  renderWishes();
-}
-
+// 3. INVITATION DETAILS
 function setInvitationDetails() {
-  document.getElementById("child-name").textContent = CONFIG.namaAnak;
+  const setText = (id, value) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  };
 
-  document.getElementById("closing-family").textContent =
-    `${CONFIG.namaAnak} & ${CONFIG.namaKeluarga}`;
+  setText("child-name", CONFIG.namaAnak);
+  setText("closing-family", `${CONFIG.namaAnak} & ${CONFIG.namaKeluarga}`);
+  setText("event-date", CONFIG.tanggalTeks);
+  setText("event-time", CONFIG.waktuAcara);
+  setText("event-location", CONFIG.lokasi);
+  setText("event-address", CONFIG.alamat);
 
-  document.getElementById("event-date").textContent =
-    CONFIG.tanggalTeks;
-
-  document.getElementById("event-time").textContent =
-    CONFIG.waktuAcara;
-
-  document.getElementById("event-location").textContent =
-    CONFIG.lokasi;
-
-  document.getElementById("event-address").textContent =
-    CONFIG.alamat;
-
-  document.getElementById("maps-button").href =
-    CONFIG.googleMaps;
+  const mapsButton = document.getElementById("maps-button");
+  if (mapsButton) mapsButton.href = CONFIG.googleMaps;
 }
 
-
-/* =========================================
-   4. GUEST PERSONALIZATION
-   URL: ?to=Nama%20Tamu
-========================================= */
-
+// 4. GUEST NAME
 function setGuestName() {
   const params = new URLSearchParams(window.location.search);
   const guest = params.get("to");
-
   const guestName = guest
     ? guest.trim().slice(0, 100)
     : CONFIG.namaTamuDefault;
 
-  document.getElementById("guest-name").textContent = guestName;
+  const guestEl = document.getElementById("guest-name");
+  if (guestEl) guestEl.textContent = guestName;
 
-  // Prefill nama RSVP bila nama tamu tersedia
-  if (guest && document.getElementById("rsvp-name")) {
-    document.getElementById("rsvp-name").value = guestName;
-  }
+  const rsvpName = document.getElementById("rsvp-name");
+  if (guest && rsvpName) rsvpName.value = guestName;
 }
 
+// 5. OPEN INVITATION
+function openInvitation() {
+  if (!cover || !mainContent) return;
 
-/* =========================================
-   5. OPEN INVITATION
-========================================= */
-
-async function openInvitation() {
   cover.classList.add("cover-opening");
 
   setTimeout(() => {
@@ -114,29 +71,23 @@ async function openInvitation() {
     mainContent.classList.remove("hidden");
     document.body.classList.remove("no-scroll");
 
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth"
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
 
-    musicToggle.classList.remove("hidden");
+    if (musicToggle) musicToggle.classList.remove("hidden");
 
-    // Mulai musik setelah user menekan tombol
     playMusic();
-
-    // Aktifkan animasi section
     initReveal();
   }, 500);
 }
 
-openButton.addEventListener("click", openInvitation);
+if (openButton) {
+  openButton.addEventListener("click", openInvitation);
+}
 
-
-/* =========================================
-   6. GAMELAN MUSIC
-========================================= */
-
+// 6. MUSIC
 async function playMusic() {
+  if (!music) return;
+
   try {
     await music.play();
     setMusicState(true);
@@ -147,46 +98,38 @@ async function playMusic() {
 }
 
 function pauseMusic() {
+  if (!music) return;
   music.pause();
   setMusicState(false);
 }
 
 function setMusicState(isPlaying) {
+  if (!musicToggle || !musicIcon) return;
+
   musicToggle.classList.toggle("playing", isPlaying);
-
   musicIcon.textContent = isPlaying ? "♫" : "♪";
-
   musicToggle.setAttribute(
     "aria-label",
     isPlaying ? "Matikan musik" : "Putar musik"
   );
 }
 
-musicToggle.addEventListener("click", async () => {
-  if (music.paused) {
-    await playMusic();
-  } else {
-    pauseMusic();
-  }
-});
+if (musicToggle) {
+  musicToggle.addEventListener("click", () => {
+    if (!music) return;
+    music.paused ? playMusic() : pauseMusic();
+  });
+}
 
-music.addEventListener("ended", () => {
-  setMusicState(false);
-});
+if (music) {
+  music.addEventListener("ended", () => setMusicState(false));
+  music.addEventListener("error", () => setMusicState(false));
+}
 
-music.addEventListener("error", () => {
-  setMusicState(false);
-});
-
-
-/* =========================================
-   7. COUNTDOWN
-========================================= */
-
+// 7. COUNTDOWN
 function updateCountdown() {
   const target = new Date(CONFIG.tanggalAcara).getTime();
-  const now = Date.now();
-  const distance = target - now;
+  const distance = target - Date.now();
 
   const elements = {
     days: document.getElementById("days"),
@@ -197,7 +140,7 @@ function updateCountdown() {
 
   if (distance <= 0) {
     Object.values(elements).forEach(el => {
-      el.textContent = "00";
+      if (el) el.textContent = "00";
     });
     return;
   }
@@ -207,54 +150,47 @@ function updateCountdown() {
   const minutes = Math.floor((distance / 60000) % 60);
   const seconds = Math.floor((distance / 1000) % 60);
 
-  elements.days.textContent = String(days).padStart(2, "0");
-  elements.hours.textContent = String(hours).padStart(2, "0");
-  elements.minutes.textContent = String(minutes).padStart(2, "0");
-  elements.seconds.textContent = String(seconds).padStart(2, "0");
+  if (elements.days) elements.days.textContent = String(days).padStart(2, "0");
+  if (elements.hours) elements.hours.textContent = String(hours).padStart(2, "0");
+  if (elements.minutes) elements.minutes.textContent = String(minutes).padStart(2, "0");
+  if (elements.seconds) elements.seconds.textContent = String(seconds).padStart(2, "0");
 }
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
+// 8. RSVP WHATSAPP (optional: only if form exists)
+if (rsvpForm) {
+  rsvpForm.addEventListener("submit", event => {
+    event.preventDefault();
 
-/* =========================================
-   8. RSVP WHATSAPP
-========================================= */
+    const name = document.getElementById("rsvp-name")?.value.trim();
+    const status = document.getElementById("rsvp-status")?.value;
+    const count = document.getElementById("rsvp-count")?.value;
 
-rsvpForm.addEventListener("submit", function (event) {
-  event.preventDefault();
+    if (!name || !status) {
+      alert("Mohon lengkapi formulir RSVP.");
+      return;
+    }
 
-  const name = document.getElementById("rsvp-name").value.trim();
-  const status = document.getElementById("rsvp-status").value;
-  const count = document.getElementById("rsvp-count").value;
+    const message = [
+      "Assalamu'alaikum, saya ingin mengonfirmasi undangan walimatul khitan.",
+      "",
+      `Nama: ${name}`,
+      `Konfirmasi: ${status}`,
+      `Jumlah tamu: ${count} orang`,
+      "",
+      "Terima kasih."
+    ].join("\n");
 
-  if (!name || !status) {
-    alert("Mohon lengkapi formulir RSVP.");
-    return;
-  }
+    const whatsappURL =
+      `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message)}`;
 
-  const message = [
-    "Assalamu'alaikum, saya ingin mengonfirmasi undangan walimatul khitan.",
-    "",
-    `Nama: ${name}`,
-    `Konfirmasi: ${status}`,
-    `Jumlah tamu: ${count} orang`,
-    "",
-    "Terima kasih."
-  ].join("\n");
+    window.open(whatsappURL, "_blank", "noopener,noreferrer");
+  });
+}
 
-  const whatsappURL =
-    `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(message)}`;
-
-  window.open(whatsappURL, "_blank", "noopener,noreferrer");
-});
-
-
-/* =========================================
-   9. WISHES / BUKU UCAPAN
-   Penyimpanan lokal browser
-========================================= */
-
+// 9. WISHES
 const WISH_STORAGE_KEY = "khitan-wishes-v1";
 
 function getWishes() {
@@ -275,140 +211,131 @@ function saveWishes(wishes) {
 
 function renderWishes() {
   const container = document.getElementById("wishes-list");
-  const wishes = getWishes();
+  if (!container) return;
 
   container.replaceChildren();
 
-  wishes.forEach(wish => {
+  getWishes().forEach(wish => {
     const item = document.createElement("div");
     item.className = "wish-item";
 
-    const nameElement = document.createElement("strong");
-    nameElement.textContent = wish.name;
+    const name = document.createElement("strong");
+    name.textContent = wish.name;
 
-    const messageElement = document.createElement("p");
-    messageElement.textContent = wish.message;
+    const message = document.createElement("p");
+    message.textContent = wish.message;
 
-    item.append(nameElement, messageElement);
+    item.append(name, message);
     container.appendChild(item);
   });
 }
 
-wishForm.addEventListener("submit", function (event) {
-  event.preventDefault();
+if (wishForm) {
+  wishForm.addEventListener("submit", event => {
+    event.preventDefault();
 
-  const name = document.getElementById("wish-name").value.trim();
-  const message = document.getElementById("wish-message").value.trim();
+    const name = document.getElementById("wish-name")?.value.trim();
+    const message = document.getElementById("wish-message")?.value.trim();
 
-  if (!name || !message) return;
+    if (!name || !message) return;
 
-  const wishes = getWishes();
+    const wishes = getWishes();
+    wishes.unshift({
+      name: name.slice(0, 60),
+      message: message.slice(0, 500),
+      date: new Date().toISOString()
+    });
 
-  wishes.unshift({
-    name: name.slice(0, 60),
-    message: message.slice(0, 500),
-    date: new Date().toISOString()
+    saveWishes(wishes.slice(0, 100));
+    renderWishes();
+    wishForm.reset();
   });
+}
 
-  // Maksimum 100 ucapan per browser
-  saveWishes(wishes.slice(0, 100));
-
-  renderWishes();
-  wishForm.reset();
-});
-
-
-/* =========================================
-   10. SCROLL REVEAL
-========================================= */
+// 10. REVEAL FADE IN / OUT
+let revealObserver;
 
 function initReveal() {
-  const revealElements = document.querySelectorAll(".reveal");
+  const elements = document.querySelectorAll(".reveal");
 
   if (!("IntersectionObserver" in window)) {
-    revealElements.forEach(el => el.classList.add("visible"));
+    elements.forEach(el => el.classList.add("visible"));
     return;
   }
 
-  const observer = new IntersectionObserver((entries) => {
+  if (revealObserver) revealObserver.disconnect();
+
+  revealObserver = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
+      } else {
+        entry.target.classList.remove("visible");
       }
     });
   }, {
-    threshold: 0.12
+    threshold: 0.15
   });
 
-  revealElements.forEach(el => observer.observe(el));
+  elements.forEach(el => revealObserver.observe(el));
 }
 
+// 11. COPY BANK ACCOUNT - MOBILE FRIENDLY
+async function copyAccountNumber() {
+  const accountEl = document.getElementById("gift-account");
+  const button = document.getElementById("copy-account");
 
-/* =========================================
-   11. START
-========================================= */
+  if (!accountEl || !button) return;
 
-document.addEventListener("DOMContentLoaded", initInvitation);
+  const accountNumber = accountEl.textContent.trim();
+  const originalText = "Salin Nomor Rekening";
 
-// KADO - SALIN NOMOR REKENING
-const copyAccountBtn = document.getElementById("copy-account");
+  try {
+    // Modern clipboard method
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(accountNumber);
+    } else {
+      // Fallback for mobile browsers
+      const textarea = document.createElement("textarea");
+      textarea.value = accountNumber;
+      textarea.readOnly = true;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      textarea.setSelectionRange(0, textarea.value.length);
 
-if (copyAccountBtn) {
-  copyAccountBtn.addEventListener("click", function () {
-    const accountNumber = document.getElementById("gift-account").textContent.trim();
-
-    const tempInput = document.createElement("textarea");
-    tempInput.value = accountNumber;
-    tempInput.style.position = "fixed";
-    tempInput.style.opacity = "0";
-    document.body.appendChild(tempInput);
-
-    tempInput.select();
-    tempInput.setSelectionRange(0, 99999);
-
-    try {
       const success = document.execCommand("copy");
-      copyAccountBtn.textContent = success
-        ? "Berhasil Disalin!"
-        : "Silakan salin manual";
+      document.body.removeChild(textarea);
 
-    } catch (error) {
-      copyAccountBtn.textContent = "Salin manual ya";
+      if (!success) throw new Error("Copy failed");
     }
 
-    document.body.removeChild(tempInput);
+    button.textContent = "✓ Berhasil Disalin!";
+  } catch (error) {
+    button.textContent = "Tekan & tahan nomor untuk menyalin";
+  }
 
-    setTimeout(() => {
-      copyAccountBtn.textContent = "Salin Nomor Rekening";
-    }, 2000);
-  });
+  setTimeout(() => {
+    button.textContent = originalText;
+  }, 2500);
 }
-// ===== AUTO FADE IN & FADE OUT SAAT SCROLL =====
+
+const copyAccountBtn = document.getElementById("copy-account");
+if (copyAccountBtn) {
+  copyAccountBtn.addEventListener("click", copyAccountNumber);
+}
+
+// 12. START
+function initInvitation() {
+  setInvitationDetails();
+  setGuestName();
+  updateCountdown();
+  renderWishes();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
-  const targets = document.querySelectorAll(
-    "section, .section, .content-section, .gallery, .event-card, .countdown, .gift, .closing"
-  );
-
-  targets.forEach(el => {
-    el.classList.add("fade-scroll");
-  });
-
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      const el = entry.target;
-
-      if (entry.isIntersecting) {
-        el.classList.remove("fade-out");
-        el.classList.add("visible");
-      } else {
-        el.classList.remove("visible");
-        el.classList.add("fade-out");
-      }
-    });
-  }, {
-    threshold: 0.12
-  });
-
-  targets.forEach(el => observer.observe(el));
+  initInvitation();
 });
