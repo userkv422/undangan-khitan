@@ -194,53 +194,42 @@
     </section>
 
 
-    <!-- RSVP -->
-    <section class="section rsvp-section reveal">
-      <p class="eyebrow">Konfirmasi Kehadiran</p>
-      <h2 class="section-title">RSVP</h2>
+```html
+<!-- KADO / AMPLOP DIGITAL -->
+<section class="section rsvp-section reveal" id="gift-section">
+  <p class="eyebrow">Tanda Kasih</p>
+  <h2 class="section-title">Kado</h2>
 
-      <p class="body-text">
-        Mohon kesediaannya untuk mengisi konfirmasi kehadiran
-        agar kami dapat mempersiapkan acara dengan baik.
+  <p class="body-text">
+    Doa dan kehadiran Anda merupakan hadiah terindah bagi kami.
+    Namun, jika ingin memberikan tanda kasih, dapat melalui:
+  </p>
+
+  <div class="form-card gift-card">
+
+    <div class="form-group">
+      <p class="eyebrow">Bank</p>
+      <h3>BCA</h3>
+
+      <p class="body-text" id="gift-account">
+        000000000000
       </p>
 
-      <form id="rsvp-form" class="form-card">
+      <p class="body-text">
+        a.n. NAMA PEMILIK REKENING
+      </p>
 
-        <div class="form-group">
-          <label for="rsvp-name">Nama</label>
-          <input
-            type="text"
-            id="rsvp-name"
-            placeholder="Nama lengkap"
-            required>
-        </div>
+      <button
+        type="button"
+        class="brown-button"
+        id="copy-account">
+        Salin Nomor Rekening
+      </button>
+    </div>
 
-        <div class="form-group">
-          <label for="rsvp-status">Konfirmasi Kehadiran</label>
-          <select id="rsvp-status" required>
-            <option value="">Pilih konfirmasi</option>
-            <option value="InsyaAllah hadir">InsyaAllah hadir</option>
-            <option value="Mohon maaf tidak hadir">Mohon maaf tidak hadir</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="rsvp-count">Jumlah Tamu</label>
-          <select id="rsvp-count">
-            <option value="1">1 orang</option>
-            <option value="2">2 orang</option>
-            <option value="3">3 orang</option>
-            <option value="4">4 orang</option>
-            <option value="5">5 orang</option>
-          </select>
-        </div>
-
-        <button type="submit" class="brown-button">
-          Kirim Konfirmasi WhatsApp
-        </button>
-      </form>
-    </section>
-
+  </div>
+</section>
+```
 
     <!-- WISHES -->
     <section class="section wishes-section reveal">
