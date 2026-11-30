@@ -873,3 +873,46 @@ body {
     filter: none !important;
   }
 }
+
+/* FOTO BULAT + FRAME GUNUNGAN REALISTIS */
+
+.floral-photo-frame {
+  position: relative;
+  width: min(88vw, 360px);
+  aspect-ratio: 1 / 1;
+  margin: 35px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.portrait-circle {
+  position: absolute;
+  width: 57%;
+  height: 57%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+  z-index: 1;
+  box-shadow: 0 4px 18px rgba(74, 47, 22, 0.25);
+}
+
+.gunungan-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Tampilan HP */
+@media (max-width: 480px) {
+  .floral-photo-frame {
+    width: min(92vw, 340px);
+  }
+}
