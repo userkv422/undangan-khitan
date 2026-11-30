@@ -303,16 +303,14 @@ if (copyAccountBtn) {
   copyAccountBtn.addEventListener("click", copyAccountNumber);
 }
 
-// 11. AUTO SCROLL
+
+/* 11. AUTO SCROLL */
 let autoScrollFrame = null;
 let autoScrollStopped = false;
 let autoScrollStarted = false;
 let lastFrameTime = 0;
-let lastSectionIndex = -1;
-let sectionPauseEnd = 0;
 
 const AUTO_SCROLL_SPEED = 180;
-const SECTION_PAUSE = 0;
 
 function stopAutoScroll() {
   autoScrollStopped = true;
@@ -326,46 +324,28 @@ function stopAutoScroll() {
 function autoScrollLoop(time) {
   if (autoScrollStopped) return;
 
-  const sections = Array.from(
-    document.querySelectorAll("#main-content .section")
-  );
+  const delta = lastFrameTime
+    ? Math.min((time - lastFrameTime) / 1000, 0.03)
+    : 0;
 
-  if (!sections.length) {
-    stopAutoScroll();
-    return;
-  }
-
-  if (!lastFrameTime) lastFrameTime = time;
-
-  const delta = Math.min((time - lastFrameTime) / 1000, 0.05);
   lastFrameTime = time;
 
-  const currentPosition = window.scrollY + window.innerHeight * 0.4;
-
-  let index = sections.findIndex(section => {
-    const top = section.getBoundingClientRect().top + window.scrollY;
-    const bottom = top + section.offsetHeight;
-    return currentPosition >= top && currentPosition < bottom;
-  });
-
-  if (index < 0) index = 0;
-
-  if (index !== lastSectionIndex) {
-    lastSectionIndex = index;
-    sectionPauseEnd = time + SECTION_PAUSE;
-  }
-
-  if (time >= sectionPauseEnd) {
-  window.scrollTo(0, window.scrollY + AUTO_SCROLL_SPEED * delta);
-  }
-
-  const maxScroll =
-    document.documentElement.scrollHeight - window.innerHeight;
+  const maxScroll = Math.max(
+    0,
+    document.documentElement.scrollHeight - window.innerHeight
+  );
 
   if (window.scrollY >= maxScroll - 2) {
     stopAutoScroll();
     return;
   }
+
+  const nextPosition = Math.min(
+    window.scrollY + AUTO_SCROLL_SPEED * delta,
+    maxScroll
+  );
+
+  window.scrollTo(0, nextPosition);
 
   autoScrollFrame = requestAnimationFrame(autoScrollLoop);
 }
@@ -375,12 +355,9 @@ function startAutoScroll() {
 
   autoScrollStarted = true;
   lastFrameTime = 0;
-  lastSectionIndex = -1;
 
   autoScrollFrame = requestAnimationFrame(autoScrollLoop);
 
-  // Listener baru aktif setelah undangan dibuka,
-  // jadi tidak mengganggu klik tombol pembuka.
   const stopEvents = ["touchstart", "wheel", "mousedown"];
 
   stopEvents.forEach(eventName => {
@@ -391,11 +368,14 @@ function startAutoScroll() {
   });
 
   window.addEventListener("keydown", event => {
-    if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", " "].includes(event.key)) {
+    if (
+      ["ArrowDown", "ArrowUp", "PageDown", "PageUp", " "].includes(event.key)
+    ) {
       stopAutoScroll();
     }
   }, { once: true });
 }
+
 
 // 12. OPEN INVITATION
 function openInvitation() {
