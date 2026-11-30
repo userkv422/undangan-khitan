@@ -802,10 +802,10 @@ body {
 #cover::after {
   content: "";
   position: absolute;
-  width: 240px;
-  height: 330px;
-  left: 50%;
-  bottom: 30px;
+  width: 340px;
+height: 460px;
+left: 50%;
+bottom: 10px;
   transform: translateX(-50%);
   background: rgba(201, 164, 97, 0.055);
   border: 1px solid rgba(201, 164, 97, 0.13);
