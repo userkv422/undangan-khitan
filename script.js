@@ -314,9 +314,9 @@ async function copyAccountNumber() {
     }
 
     button.textContent = "✓ Berhasil Disalin!";
-  } catch (error) {
-    button.textContent = "Tekan & tahan nomor untuk menyalin";
-  }
+} catch (error) {
+  window.prompt("Salin nomor rekening berikut:", accountNumber);
+}
 
   setTimeout(() => {
     button.textContent = originalText;
