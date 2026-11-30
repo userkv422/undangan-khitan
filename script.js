@@ -310,7 +310,7 @@ let autoScrollStopped = false;
 let autoScrollStarted = false;
 let lastFrameTime = 0;
 
-const AUTO_SCROLL_SPEED = 130;
+const AUTO_SCROLL_SPEED = 90;
 
 function stopAutoScroll() {
   autoScrollStopped = true;
