@@ -1,6 +1,6 @@
 
 // ==========================================
-// WALIMATUL KHITAN - JAVASCRIPT FINAL
+// WALIMATUL KHITAN - SCRIPT FINAL
 // ==========================================
 
 // 1. CONFIGURATION
@@ -60,31 +60,7 @@ function setGuestName() {
   if (guest && rsvpName) rsvpName.value = guestName;
 }
 
-// 5. OPEN INVITATION
-function openInvitation() {
-  if (!cover || !mainContent) return;
-
-  cover.classList.add("cover-opening");
-
-  setTimeout(() => {
-    cover.style.display = "none";
-    mainContent.classList.remove("hidden");
-    document.body.classList.remove("no-scroll");
-
-    window.scrollTo({ top: 0, behavior: "smooth" });
-
-    if (musicToggle) musicToggle.classList.remove("hidden");
-
-    playMusic();
-    initReveal();
-  }, 500);
-}
-
-if (openButton) {
-  openButton.addEventListener("click", openInvitation);
-}
-
-// 6. MUSIC
+// 5. MUSIC
 async function playMusic() {
   if (!music) return;
 
@@ -126,7 +102,7 @@ if (music) {
   music.addEventListener("error", () => setMusicState(false));
 }
 
-// 7. COUNTDOWN
+// 6. COUNTDOWN
 function updateCountdown() {
   const target = new Date(CONFIG.tanggalAcara).getTime();
   const distance = target - Date.now();
@@ -159,7 +135,7 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
-// 8. RSVP WHATSAPP (optional: only if form exists)
+// 7. RSVP WHATSAPP (OPTIONAL)
 if (rsvpForm) {
   rsvpForm.addEventListener("submit", event => {
     event.preventDefault();
@@ -190,7 +166,7 @@ if (rsvpForm) {
   });
 }
 
-// 9. WISHES
+// 8. WISHES
 const WISH_STORAGE_KEY = "khitan-wishes-v1";
 
 function getWishes() {
@@ -252,7 +228,7 @@ if (wishForm) {
   });
 }
 
-// 10. REVEAL FADE IN / OUT
+// 9. REVEAL FADE IN / OUT
 let revealObserver;
 
 function initReveal() {
@@ -280,7 +256,7 @@ function initReveal() {
   elements.forEach(el => revealObserver.observe(el));
 }
 
-// 11. COPY BANK ACCOUNT - MOBILE FRIENDLY
+// 10. COPY BANK ACCOUNT
 async function copyAccountNumber() {
   const accountEl = document.getElementById("gift-account");
   const button = document.getElementById("copy-account");
@@ -291,17 +267,16 @@ async function copyAccountNumber() {
   const originalText = "Salin Nomor Rekening";
 
   try {
-    // Modern clipboard method
     if (navigator.clipboard && window.isSecureContext) {
       await navigator.clipboard.writeText(accountNumber);
     } else {
-      // Fallback for mobile browsers
       const textarea = document.createElement("textarea");
       textarea.value = accountNumber;
       textarea.readOnly = true;
       textarea.style.position = "fixed";
       textarea.style.opacity = "0";
       textarea.style.left = "-9999px";
+
       document.body.appendChild(textarea);
       textarea.focus();
       textarea.select();
@@ -314,9 +289,9 @@ async function copyAccountNumber() {
     }
 
     button.textContent = "✓ Berhasil Disalin!";
-} catch (error) {
-  window.prompt("Salin nomor rekening berikut:", accountNumber);
-}
+  } catch (error) {
+    window.prompt("Salin nomor rekening berikut:", accountNumber);
+  }
 
   setTimeout(() => {
     button.textContent = originalText;
@@ -328,46 +303,87 @@ if (copyAccountBtn) {
   copyAccountBtn.addEventListener("click", copyAccountNumber);
 }
 
-// 12. START
-function initInvitation() {
-  setInvitationDetails();
-  setGuestName();
-  updateCountdown();
-  renderWishes();
+// 11. AUTO SCROLL
+let autoScrollFrame = null;
+let autoScrollStopped = false;
+let autoScrollStarted = false;
+let lastFrameTime = 0;
+let lastSectionIndex = -1;
+let sectionPauseEnd = 0;
+
+const AUTO_SCROLL_SPEED = 110; // pixel per detik
+const SECTION_PAUSE = 1000;   // jeda tiap section (ms)
+
+function stopAutoScroll() {
+  autoScrollStopped = true;
+
+  if (autoScrollFrame !== null) {
+    cancelAnimationFrame(autoScrollFrame);
+    autoScrollFrame = null;
+  }
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  initInvitation();
-});
-/* ===== AUTO SCROLL UNDANGAN ===== */
+function autoScrollLoop(time) {
+  if (autoScrollStopped) return;
 
-(() => {
-  const openButton = document.getElementById("open-invitation");
+  const sections = Array.from(
+    document.querySelectorAll("#main-content .section")
+  );
 
-  if (!openButton) return;
-
-  let started = false;
-  let stopped = false;
-  let frameId = null;
-  let lastTime = 0;
-  let currentSection = -1;
-  let pauseUntil = 0;
-
-  const speed = 65; // kecepatan scroll (pixel per detik)
-  const sectionPause = 500; // jeda tiap section (ms)
-
-  function getSections() {
-    return Array.from(document.querySelectorAll("#main-content .section"));
+  if (!sections.length) {
+    stopAutoScroll();
+    return;
   }
 
-  function stopAutoScroll() {
-    stopped = true;
-    if (frameId) cancelAnimationFrame(frameId);
+  if (!lastFrameTime) lastFrameTime = time;
+
+  const delta = Math.min((time - lastFrameTime) / 1000, 0.05);
+  lastFrameTime = time;
+
+  const currentPosition = window.scrollY + window.innerHeight * 0.4;
+
+  let index = sections.findIndex(section => {
+    const top = section.getBoundingClientRect().top + window.scrollY;
+    const bottom = top + section.offsetHeight;
+    return currentPosition >= top && currentPosition < bottom;
+  });
+
+  if (index < 0) index = 0;
+
+  if (index !== lastSectionIndex) {
+    lastSectionIndex = index;
+    sectionPauseEnd = time + SECTION_PAUSE;
   }
 
-  // Jika pengunjung mulai menggeser atau menyentuh layar,
-  // auto-scroll berhenti dan pengunjung bebas membaca.
-  ["touchstart", "wheel", "mousedown"].forEach(eventName => {
+  if (time >= sectionPauseEnd) {
+    window.scrollBy(0, AUTO_SCROLL_SPEED * delta);
+  }
+
+  const maxScroll =
+    document.documentElement.scrollHeight - window.innerHeight;
+
+  if (window.scrollY >= maxScroll - 2) {
+    stopAutoScroll();
+    return;
+  }
+
+  autoScrollFrame = requestAnimationFrame(autoScrollLoop);
+}
+
+function startAutoScroll() {
+  if (autoScrollStarted || autoScrollStopped) return;
+
+  autoScrollStarted = true;
+  lastFrameTime = 0;
+  lastSectionIndex = -1;
+
+  autoScrollFrame = requestAnimationFrame(autoScrollLoop);
+
+  // Listener baru aktif setelah undangan dibuka,
+  // jadi tidak mengganggu klik tombol pembuka.
+  const stopEvents = ["touchstart", "wheel", "mousedown"];
+
+  stopEvents.forEach(eventName => {
     window.addEventListener(eventName, stopAutoScroll, {
       passive: true,
       once: true
@@ -379,65 +395,41 @@ document.addEventListener("DOMContentLoaded", () => {
       stopAutoScroll();
     }
   }, { once: true });
+}
 
-  function scrollLoop(time) {
-    if (stopped) return;
+// 12. OPEN INVITATION
+function openInvitation() {
+  if (!cover || !mainContent) return;
 
-    const main = document.getElementById("main-content");
+  cover.classList.add("cover-opening");
 
-    if (!main || main.classList.contains("hidden")) {
-      frameId = requestAnimationFrame(scrollLoop);
-      return;
-    }
+  setTimeout(() => {
+    cover.style.display = "none";
+    mainContent.classList.remove("hidden");
+    document.body.classList.remove("no-scroll");
 
-    if (!lastTime) lastTime = time;
+    window.scrollTo({ top: 0, behavior: "instant" });
 
-    const deltaTime = Math.min((time - lastTime) / 1000, 0.05);
-    lastTime = time;
+    if (musicToggle) musicToggle.classList.remove("hidden");
 
-    const sections = getSections();
-    const scrollPosition = window.scrollY + window.innerHeight * 0.35;
+    playMusic();
+    initReveal();
 
-    let sectionIndex = sections.findIndex(section => {
-      const top = section.offsetTop;
-      const bottom = top + section.offsetHeight;
-      return scrollPosition >= top && scrollPosition < bottom;
-    });
+    // Auto-scroll dimulai setelah cover selesai dibuka
+    setTimeout(startAutoScroll, 1000);
+  }, 500);
+}
 
-    if (sectionIndex === -1) {
-      sectionIndex = sections.length - 1;
-    }
+if (openButton) {
+  openButton.addEventListener("click", openInvitation);
+}
 
-    // Beri jeda saat memasuki section baru
-    if (sectionIndex !== currentSection) {
-      currentSection = sectionIndex;
-      pauseUntil = time + sectionPause;
-    }
+// 13. START
+function initInvitation() {
+  setInvitationDetails();
+  setGuestName();
+  updateCountdown();
+  renderWishes();
+}
 
-    if (time >= pauseUntil) {
-      window.scrollBy(0, speed * deltaTime);
-    }
-
-    // Berhenti ketika sudah mencapai akhir halaman
-    if (window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 3) {
-      stopAutoScroll();
-      return;
-    }
-
-    frameId = requestAnimationFrame(scrollLoop);
-  }
-
-  openButton.addEventListener("click", () => {
-    if (started) return;
-    started = true;
-
-    // Tunggu animasi pembukaan cover selesai
-    setTimeout(() => {
-      if (!stopped) {
-        lastTime = 0;
-        frameId = requestAnimationFrame(scrollLoop);
-      }
-    }, 1000);
-  }, { once: true });
-})();
+document.addEventListener("DOMContentLoaded", initInvitation);
