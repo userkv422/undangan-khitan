@@ -353,8 +353,8 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentSection = -1;
   let pauseUntil = 0;
 
-  const speed = 22; // kecepatan scroll (pixel per detik)
-  const sectionPause = 1800; // jeda tiap section (ms)
+  const speed = 65; // kecepatan scroll (pixel per detik)
+  const sectionPause = 500; // jeda tiap section (ms)
 
   function getSections() {
     return Array.from(document.querySelectorAll("#main-content .section"));
@@ -438,6 +438,6 @@ document.addEventListener("DOMContentLoaded", () => {
         lastTime = 0;
         frameId = requestAnimationFrame(scrollLoop);
       }
-    }, 2500);
+    }, 1000);
   }, { once: true });
 })();
