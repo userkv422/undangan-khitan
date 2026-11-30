@@ -942,3 +942,28 @@ bottom: 10px;
   position: relative;
   z-index: 2;
 }
+/* ===== AUTO SCROLL REVEAL FADE ===== */
+.fade-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+  will-change: opacity, transform;
+}
+
+.fade-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-scroll.fade-out {
+  opacity: 0;
+  transform: translateY(-20px);
+}
+
+/* Hormati pengaturan pengurangan animasi perangkat */
+@media (prefers-reduced-motion: reduce) {
+  .fade-scroll {
+    transition: none;
+    transform: none;
+  }
+}
