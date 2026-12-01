@@ -5,11 +5,11 @@
 
 // 1. CONFIGURATION
 const CONFIG = {
-  namaAnak: "Muhammad Al-Fatih",
-  namaKeluarga: "Keluarga Bapak Ahmad",
-  tanggalAcara: "2026-12-20T10:00:00+07:00",
-  tanggalTeks: "Minggu, 20 Desember 2026",
-  waktuAcara: "10.00 WIB – Selesai",
+  namaAnak: "Nadhif Muhammad Restu",
+  namaKeluarga: "Keluarga Bapak Dian Herdianto",
+  tanggalAcara: "2027-01-03T10:00:00+07:00",
+  tanggalTeks: "Minggu, 03 Januari 2027",
+  waktuAcara: "09.00 WIB – Selesai",
   lokasi: "Kediaman Keluarga",
   alamat: "Jl. Contoh No. 123, Bandung",
   whatsapp: "6281234567890",
