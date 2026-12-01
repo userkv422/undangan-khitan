@@ -393,11 +393,15 @@ function openInvitation() {
     if (musicToggle) musicToggle.classList.remove("hidden");
 
     playMusic();
-    initReveal();
+initReveal();
 
-    // Auto-scroll dimulai setelah cover selesai dibuka
-    setTimeout(startAutoScroll, 1000);
-  }, 500);
+// Diam 1 detik di section paling atas,
+// lalu mulai auto-scroll
+setTimeout(() => {
+  window.scrollTo(0, 0);
+  startAutoScroll();
+}, 3000);
+}, 500);
 }
 
 if (openButton) {
