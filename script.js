@@ -11,9 +11,9 @@ const CONFIG = {
   tanggalTeks: "Minggu, 03 Januari 2027",
   waktuAcara: "09.00 WIB – Selesai",
   lokasi: "Kediaman Keluarga",
-  alamat: "Jl. Contoh No. 123, Bandung",
-  whatsapp: "6281234567890",
-  googleMaps: "https://maps.google.com/?q=Bandung",
+  alamat: "Kp.Pasir Sereh Rt/001 Rw/006 Desa Babakan Karet Kab. Cianjur Jawa Barat",
+  whatsapp: "6282315036224",
+  googleMaps: "https://maps.app.goo.gl/kyNdgsNR2EBNJ3Gg6",
   namaTamuDefault: "Bapak / Ibu / Saudara"
 };
 
