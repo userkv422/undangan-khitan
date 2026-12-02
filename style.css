@@ -1202,3 +1202,8 @@ html {
 .wish-item p {
   margin: 8px 0 0;
 }
+.section-ornament {
+  display: block;
+  line-height: 1;
+  margin: 10px 0 35px;
+}
