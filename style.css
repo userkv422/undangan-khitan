@@ -1170,3 +1170,12 @@ html {
 .intro {
   padding-bottom: 170px !important;
 }
+/* OVERRIDE TERAKHIR: POSISI TULISAN INTRO */
+.intro > *:not(.wayang-character):not(.section-ornament) {
+  top: -50px !important;
+}
+
+/* Ornamen atas tetap di tempatnya */
+.intro > .section-ornament {
+  top: 0 !important;
+}
