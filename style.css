@@ -982,3 +982,84 @@ html {
   z-index: 2;
   pointer-events: none;
 }
+/* =================================
+   ANIMASI WAYANG COVER
+================================= */
+
+.cover {
+  position: relative;
+  overflow: hidden;
+}
+
+.wayang-character {
+  position: absolute;
+  bottom: 4%;
+  width: clamp(115px, 36vw, 240px);
+  height: auto;
+  max-height: 72%;
+  object-fit: contain;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  animation-duration: 1.5s;
+  animation-timing-function: cubic-bezier(.2,.7,.2,1);
+  animation-fill-mode: forwards;
+}
+
+.wayang-left {
+  left: 0;
+  animation-name: wayangMasukKiri;
+}
+
+.wayang-right {
+  right: 0;
+  animation-name: wayangMasukKanan;
+}
+
+.cover-content {
+  position: relative;
+  z-index: 3;
+}
+
+@keyframes wayangMasukKiri {
+  from {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes wayangMasukKanan {
+  from {
+    transform: translateX(110%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Tampilan HP */
+@media (max-width: 480px) {
+  .wayang-character {
+    width: 36vw;
+    max-height: 65%;
+    bottom: 5%;
+  }
+}
+
+/* Mengurangi animasi jika pengunjung memilih
+   pengaturan minim gerakan di perangkatnya */
+@media (prefers-reduced-motion: reduce) {
+  .wayang-character {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
