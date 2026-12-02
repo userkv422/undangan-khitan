@@ -105,10 +105,13 @@ a {
 
 .section-ornament {
   display: block;
-  line-height: 1;
+  position: relative;
+  top: auto;
+  transform: none;
+  line-height: 1.4;
   color: var(--gold);
   font-size: 27px;
-  margin: 10px 0 35px;
+  margin: 0 0 24px;
 }
 
 .divider-ornament {
@@ -259,7 +262,11 @@ a {
 
 .intro .eyebrow {
   max-width: 500px;
-  margin: auto;
+  margin: 0 auto 24px;
+  line-height: 1.9;
+  position: relative;
+  top: auto;
+  transform: none;
 }
 
 .child-name {
