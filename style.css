@@ -1149,3 +1149,12 @@ html {
     opacity: 1;
   }
 }
+/* RAPATKAN DAN NAIKKAN TULISAN INTRO */
+.intro > *:not(.wayang-character) {
+  top: -70px;
+}
+
+/* Tambah ruang bawah agar layout tetap nyaman */
+.intro {
+  padding-bottom: 170px !important;
+}
