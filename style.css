@@ -1220,4 +1220,29 @@ html {
   margin: 0 auto 18px;
   line-height: 1.5;
 }
+.intro-salam-wrap {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 24px !important;
+  position: relative !important;
+}
+
+.intro-salam-ornament,
+.intro-salam-text {
+  position: static !important;
+  transform: none !important;
+  margin: 0 !important;
+}
+
+.intro-salam-ornament {
+  line-height: 1.5 !important;
+  font-size: 27px;
+  color: var(--gold);
+}
+
+.intro-salam-text {
+  max-width: 500px;
+  line-height: 1.9 !important;
+}
 
