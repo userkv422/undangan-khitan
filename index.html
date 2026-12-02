@@ -232,25 +232,31 @@
       </p>
 
       <form id="wish-form" class="wishes-form">
-        <input
-          type="text"
-          id="wish-name"
-          placeholder="Nama Anda"
-          maxlength="60"
-          required>
+  <input
+    type="text"
+    id="wish-name"
+    placeholder="Nama Anda"
+    maxlength="60"
+    required
+  >
 
-        <textarea
-          id="wish-message"
-          placeholder="Tuliskan ucapan & doa..."
-          maxlength="500"
-          required></textarea>
+  <select id="wish-attendance" required>
+    <option value="" disabled selected>Pilih konfirmasi kehadiran</option>
+    <option value="Hadir">Insyaallah hadir</option>
+    <option value="Tidak hadir">Mohon maaf, tidak bisa hadir</option>
+  </select>
 
-        <button type="submit" class="brown-button">
-          Kirim Ucapan
-        </button>
-      </form>
+  <textarea
+    id="wish-message"
+    placeholder="Tuliskan ucapan & doa..."
+    maxlength="500"
+    required
+  ></textarea>
 
-      <div id="wishes-list" class="wishes-list"></div>
+  <button type="submit" class="brown-button">Kirim RSVP & Ucapan</button>
+</form>
+
+<div id="wishes-list" class="wishes-list"></div>
     </section>
 
     <!-- KADO / AMPLOP DIGITAL -->
