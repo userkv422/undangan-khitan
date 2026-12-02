@@ -166,8 +166,8 @@ if (rsvpForm) {
   });
 }
 
-// 8. WISHES
-const WISH_STORAGE_KEY = "khitan-wishes-v1";
+// 8. WISHES + RSVP
+const WISH_STORAGE_KEY = "khitan-rsvp-wishes-v2";
 
 function getWishes() {
   try {
@@ -191,33 +191,42 @@ function renderWishes() {
 
   container.replaceChildren();
 
-  getWishes().forEach(wish => {
+  getWishes().forEach((wish) => {
     const item = document.createElement("div");
     item.className = "wish-item";
 
     const name = document.createElement("strong");
     name.textContent = wish.name;
 
+    const attendance = document.createElement("p");
+    attendance.textContent = "Konfirmasi: " + wish.attendance;
+
     const message = document.createElement("p");
     message.textContent = wish.message;
 
-    item.append(name, message);
+    item.append(name, attendance, message);
     container.appendChild(item);
   });
 }
 
 if (wishForm) {
-  wishForm.addEventListener("submit", event => {
+  wishForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const name = document.getElementById("wish-name")?.value.trim();
-    const message = document.getElementById("wish-message")?.value.trim();
+    const name = document.getElementById("wish-name").value.trim();
+    const attendance = document.getElementById("wish-attendance").value;
+    const message = document.getElementById("wish-message").value.trim();
 
-    if (!name || !message) return;
+    if (!name || !attendance || !message) {
+      alert("Mohon lengkapi nama, konfirmasi kehadiran, dan ucapan.");
+      return;
+    }
 
     const wishes = getWishes();
+
     wishes.unshift({
       name: name.slice(0, 60),
+      attendance,
       message: message.slice(0, 500),
       date: new Date().toISOString()
     });
@@ -225,7 +234,11 @@ if (wishForm) {
     saveWishes(wishes.slice(0, 100));
     renderWishes();
     wishForm.reset();
+
+    alert("RSVP dan ucapan berhasil ditampilkan. Terima kasih!");
   });
+
+  renderWishes();
 }
 
 // 9. REVEAL FADE IN / OUT
