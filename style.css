@@ -1204,4 +1204,13 @@ html {
 .wish-item p {
   margin: 8px 0 0;
 }
+/* Memperbaiki ornamen di atas Assalamu'alaikum */
+.intro .section-ornament {
+  position: static !important;
+  transform: none !important;
+  display: block;
+  text-align: center;
+  margin: 0 auto 18px;
+  line-height: 1.5;
+}
 
