@@ -104,9 +104,11 @@ a {
 }
 
 .section-ornament {
+  display: block;
+  line-height: 1;
   color: var(--gold);
   font-size: 27px;
-  margin: 25px 0;
+  margin: 10px 0 35px;
 }
 
 .divider-ornament {
@@ -1202,8 +1204,4 @@ html {
 .wish-item p {
   margin: 8px 0 0;
 }
-.section-ornament {
-  display: block;
-  line-height: 1;
-  margin: 10px 0 35px;
-}
+
