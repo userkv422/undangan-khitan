@@ -1063,3 +1063,89 @@ html {
     transform: none;
   }
 }
+/* =================================
+   WAYANG DI SECTION INTRO
+================================= */
+
+.intro {
+  position: relative;
+  overflow: hidden;
+  padding-bottom: 170px !important;
+}
+
+/* Tulisan berada di atas wayang */
+.intro > *:not(.wayang-character) {
+  position: relative;
+  z-index: 3;
+}
+
+/* Posisi wayang */
+.intro .wayang-character {
+  position: absolute;
+  bottom: 5px;
+  width: clamp(100px, 27vw, 155px);
+  height: 42%;
+  max-height: 250px;
+  object-fit: contain;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 1;
+  animation-duration: 1.5s;
+  animation-fill-mode: both;
+  animation-timing-function: ease-out;
+}
+
+.intro .wayang-left {
+  left: 0;
+  animation-name: wayangKiriMasuk;
+}
+
+.intro .wayang-right {
+  right: 0;
+  animation-name: wayangKananMasuk;
+}
+
+/* Tulisan sedikit lebih kecil */
+.intro .section-title {
+  font-size: clamp(25px, 6vw, 36px);
+  line-height: 1.3;
+  margin-top: 18px;
+}
+
+.intro .body-text {
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.intro .child-name {
+  font-size: clamp(27px, 6.5vw, 38px);
+  line-height: 1.25;
+  margin-top: 18px;
+}
+
+.intro .child-caption {
+  margin-bottom: 0;
+}
+
+/* Animasi masuk */
+@keyframes wayangKiriMasuk {
+  from {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes wayangKananMasuk {
+  from {
+    transform: translateX(110%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
