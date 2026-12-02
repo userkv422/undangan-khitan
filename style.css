@@ -1246,3 +1246,10 @@ html {
   line-height: 1.9 !important;
 }
 
+.copyright {
+  margin: 28px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+  color: var(--muted);
+}
