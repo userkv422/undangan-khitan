@@ -1168,7 +1168,7 @@ html {
 
 /* Tambah ruang bawah agar layout tetap nyaman */
 .intro {
-  padding-bottom: 170px !important;
+  padding-bottom: 90px !important;
 }
 /* OVERRIDE TERAKHIR: POSISI TULISAN INTRO */
 .intro > *:not(.wayang-character):not(.section-ornament) {
