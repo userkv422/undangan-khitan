@@ -1179,3 +1179,26 @@ html {
 .intro > .section-ornament {
   top: 0 !important;
 }
+#wish-attendance {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 12px;
+  border: 1px solid #d8c8b8;
+  border-radius: 8px;
+  background: #fff;
+  color: #4b3528;
+  font: inherit;
+}
+
+.wish-item {
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid #e5d8cc;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.8);
+  overflow-wrap: anywhere;
+}
+
+.wish-item p {
+  margin: 8px 0 0;
+}
