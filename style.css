@@ -1153,7 +1153,7 @@ html {
 
 /* POSISI TULISAN INTRO - REVISI */
 .intro > *:not(.wayang-character) {
-  top: -130px !important;
+  top: -90px !important;
 }
 
 /* WAYANG TETAP DI BAWAH */
