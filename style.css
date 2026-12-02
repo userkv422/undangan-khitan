@@ -1150,8 +1150,20 @@ html {
   }
 }
 /* RAPATKAN DAN NAIKKAN TULISAN INTRO */
+
+/* POSISI TULISAN INTRO - REVISI */
 .intro > *:not(.wayang-character) {
-  top: -70px;
+  top: -130px !important;
+}
+
+/* WAYANG TETAP DI BAWAH */
+.intro .wayang-character {
+  bottom: 5px;
+  width: clamp(95px, 25vw, 140px);
+  height: 40%;
+  max-height: 230px;
+}
+
 }
 
 /* Tambah ruang bawah agar layout tetap nyaman */
