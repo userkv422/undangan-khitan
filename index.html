@@ -355,5 +355,18 @@
   </button>
 
 <script src="script.js"></script>
+  
+<script>
+function copyBankAccount(accountNumber) {
+    navigator.clipboard.writeText(accountNumber)
+        .then(() => {
+            alert("Nomor rekening berhasil disalin!");
+        })
+        .catch(() => {
+            alert("Gagal menyalin nomor rekening.");
+        });
+}
+</script>
+
 </body>
 </html>
