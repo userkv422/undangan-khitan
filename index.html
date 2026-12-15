@@ -357,15 +357,66 @@
 <script src="script.js"></script>
   
 <script>
+
+<style>
+.copy-toast {
+    position: fixed;
+    bottom: 35px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #4b2e1f;
+    color: #fff8e9;
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 9999;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.copy-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+</style>
+
+<div id="copy-toast" class="copy-toast">
+    ✓ Berhasil disalin
+</div>
+
+<script>
 function copyBankAccount(accountNumber) {
     navigator.clipboard.writeText(accountNumber)
         .then(() => {
-            alert("Nomor rekening berhasil disalin!");
+            const toast = document.getElementById("copy-toast");
+
+            toast.textContent = "✓ Berhasil disalin";
+            toast.classList.add("show");
+
+            clearTimeout(window.copyToastTimer);
+
+            window.copyToastTimer = setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2000);
         })
         .catch(() => {
-            alert("Gagal menyalin nomor rekening.");
+            const toast = document.getElementById("copy-toast");
+
+            toast.textContent = "Gagal menyalin rekening";
+            toast.classList.add("show");
+
+            clearTimeout(window.copyToastTimer);
+
+            window.copyToastTimer = setTimeout(() => {
+                toast.classList.remove("show");
+            }, 2000);
         });
 }
+</script>
+
 </script>
 
 </body>
