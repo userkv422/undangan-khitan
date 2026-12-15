@@ -388,34 +388,74 @@
 </div>
 
 <script>
+
 function copyBankAccount(accountNumber) {
-    navigator.clipboard.writeText(accountNumber)
-        .then(() => {
-            const toast = document.getElementById("copy-toast");
+    const copyFallback = () => {
+        const input = document.createElement("textarea");
+        input.value = accountNumber;
+        input.style.position = "fixed";
+        input.style.opacity = "0";
+        document.body.appendChild(input);
+        input.select();
 
-            toast.textContent = "✓ Berhasil disalin";
-            toast.classList.add("show");
+        const success = document.execCommand("copy");
+        document.body.removeChild(input);
 
-            clearTimeout(window.copyToastTimer);
+        return success;
+    };
 
-            window.copyToastTimer = setTimeout(() => {
-                toast.classList.remove("show");
-            }, 2000);
-        })
-        .catch(() => {
-            const toast = document.getElementById("copy-toast");
+    const showToast = (message) => {
+        let toast = document.getElementById("copy-toast");
 
-            toast.textContent = "Gagal menyalin rekening";
-            toast.classList.add("show");
+        if (!toast) {
+            toast = document.createElement("div");
+            toast.id = "copy-toast";
+            document.body.appendChild(toast);
 
-            clearTimeout(window.copyToastTimer);
+            Object.assign(toast.style, {
+                position: "fixed",
+                bottom: "35px",
+                left: "50%",
+                transform: "translateX(-50%)",
+                background: "#4b2e1f",
+                color: "#fff8e9",
+                padding: "13px 24px",
+                borderRadius: "30px",
+                fontSize: "14px",
+                zIndex: "99999",
+                whiteSpace: "nowrap",
+                transition: "opacity 0.3s"
+            });
+        }
 
-            window.copyToastTimer = setTimeout(() => {
-                toast.classList.remove("show");
-            }, 2000);
-        });
+        toast.textContent = message;
+        toast.style.opacity = "1";
+
+        clearTimeout(window.copyToastTimer);
+        window.copyToastTimer = setTimeout(() => {
+            toast.style.opacity = "0";
+        }, 2000);
+    };
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(accountNumber)
+            .then(() => showToast("✓ Berhasil disalin"))
+            .catch(() => {
+                showToast(
+                    copyFallback()
+                    ? "✓ Berhasil disalin"
+                    : "Gagal menyalin rekening"
+                );
+            });
+    } else {
+        showToast(
+            copyFallback()
+            ? "✓ Berhasil disalin"
+            : "Gagal menyalin rekening"
+        );
+    }
 }
-</script>
+
 
 </script>
 
